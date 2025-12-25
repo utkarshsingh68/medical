@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Test Guide - Understand Your Tests</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏥 Medical Information</div>
+            <h1 class="hero-title">Understand Your Medical Tests</h1>
+            <p class="hero-subtitle">Clear, simple explanations for diagnostic tests - no medical jargon, just reassuring information you can trust.</p>
+        </div>
+        <div class="hero-pattern"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Card -->
+        <div class="card search-card">
+            <h2 class="card-title">🔍 Find Your Test</h2>
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Type test name (e.g., CBC, Thyroid, Blood Sugar)..." autocomplete="off">
+                <button id="searchBtn" onclick="searchTests()">
+                    <span>Search</span>
+                </button>
+            </div>
+            <div id="searchSuggestions" class="search-suggestions" aria-live="polite"></div>
+        </div>
+
+        <!-- Quick Select Card -->
+        <div class="card">
+            <h2 class="card-title">⚡ Common Tests</h2>
+            <p class="card-description">Select one or more tests to learn about them</p>
+            <div class="test-grid" id="testButtons"></div>
+        </div>
+
+        <!-- Context Card -->
+        <div class="card context-card" id="contextCard" style="display: none;">
+            <h2 class="card-title">📝 Add Context (Optional)</h2>
+            <textarea id="contextInput" placeholder="e.g., Feeling tired, family history of diabetes, routine checkup..." rows="3"></textarea>
+        </div>
+
+        <!-- Selected Tests -->
+        <div id="selectedTests" class="selected-tests-container"></div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons" id="actionButtons" style="display: none;">
+            <button class="btn-primary" onclick="explainTests()">
+                <span>Get Detailed Explanation</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 4V16M16 10H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button class="btn-secondary" onclick="clearAll()">Clear All</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results-container"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="disclaimer-box">
+                <div class="disclaimer-icon">⚠️</div>
+                <div>
+                    <h3>Important Disclaimer</h3>
+                    <p>This information is for educational purposes only and is not a substitute for professional medical advice. Please consult your healthcare provider for clinical decisions.</p>
+                </div>
+            </div>
+            <div class="footer-info">
+                <p>© 2025 Medical Test Guide • Made with care for patients</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
